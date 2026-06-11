@@ -5,6 +5,7 @@ import { HOME, ONBOARDING } from "../content/texts";
 import { useAppStore } from "../store/store";
 import { getTgUser, haptic } from "../lib/telegram";
 import type { Gender } from "../lib/types";
+import logoSrc from "../assets/logo.png";
 
 /**
  * Онбординг: что такое Pausa → имя и пол.
@@ -34,9 +35,8 @@ export function Onboarding() {
             className="flex flex-col gap-8"
           >
             <div className="text-center">
-              <div className="text-5xl mb-4">🌊</div>
-              <h1 className="text-3xl font-extrabold tracking-tight">{HOME.title}</h1>
-              <p className="text-muted text-[15px] mt-2">{HOME.subtitle}</p>
+              <img src={logoSrc} alt="Pausa" className="w-44 mx-auto mb-2" />
+              <p className="text-muted text-[15px]">{HOME.subtitle}</p>
             </div>
 
             <div className="flex flex-col gap-3">

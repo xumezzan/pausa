@@ -47,7 +47,7 @@ export function SOSRun() {
 
   const [step, setStep] = useState<Step>("intensity");
   const [intensity, setIntensity] = useState<number | null>(null);
-  const [trigger, setTrigger] = useState<string | null>(null);
+  const [triggers, setTriggers] = useState<string[]>([]);
   const [distraction, setDistraction] = useState<DistractionType>("breathing");
   const [result, setResult] = useState<UrgeResult | null>(null);
   const [round, setRound] = useState(0); // для повторных кругов
@@ -103,7 +103,7 @@ export function SOSRun() {
     setResult(r);
     recordUrge({
       intensity: intensity ?? 5,
-      trigger: trigger ?? "не знаю",
+      trigger: triggers.length ? triggers.join(", ") : "не знаю",
       distraction,
       result: r,
       minutes: elapsedMinutes(),
@@ -118,6 +118,7 @@ export function SOSRun() {
     switch (action) {
       case "again":
         setRound((n) => n + 1);
+        setTriggers([]);
         startRun(randomType());
         break;
       case "game":
@@ -186,23 +187,40 @@ export function SOSRun() {
             <div className="flex-1 flex flex-col justify-center gap-6">
               <h2 className="text-xl font-bold text-center">{SOS.triggerTitle}</h2>
               <div className="flex flex-wrap gap-2.5 justify-center">
-                {TRIGGERS.map((t) => (
-                  <button
-                    key={t}
-                    onClick={() => {
-                      haptic("light");
-                      setTrigger(t);
-                      void api
-                        .urgeStart(intensity ?? 5, t)
-                        .then((r) => (urgeId.current = r?.id ?? null));
-                      setStep("pick");
-                    }}
-                    className="bg-card rounded-2xl px-4 py-2.5 text-[14px] font-semibold shadow-soft active:bg-accent-soft transition-colors"
-                  >
-                    {t}
-                  </button>
-                ))}
+                {TRIGGERS.map((t) => {
+                  const selected = triggers.includes(t);
+                  return (
+                    <button
+                      key={t}
+                      onClick={() => {
+                        haptic("light");
+                        setTriggers((prev) =>
+                          prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t],
+                        );
+                      }}
+                      className="rounded-2xl px-4 py-2.5 text-[14px] font-semibold shadow-soft transition-colors"
+                      style={{
+                        background: selected ? "var(--color-accent)" : "var(--color-card)",
+                        color: selected ? "#fff" : "inherit",
+                      }}
+                    >
+                      {t}
+                    </button>
+                  );
+                })}
               </div>
+              <BigActionButton
+                label="Дальше"
+                emoji="→"
+                variant="primary"
+                onClick={() => {
+                  const chosen = triggers.length ? triggers.join(", ") : "не знаю";
+                  void api
+                    .urgeStart(intensity ?? 5, chosen)
+                    .then((r) => (urgeId.current = r?.id ?? null));
+                  setStep("pick");
+                }}
+              />
             </div>
           )}
 

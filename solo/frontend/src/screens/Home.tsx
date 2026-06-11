@@ -5,6 +5,7 @@ import { HOME, randomMotivation } from "../content/texts";
 import { useAppStore } from "../store/store";
 import { haptic } from "../lib/telegram";
 import { useMemo } from "react";
+import iconSrc from "../assets/icon.png";
 
 function greeting(): string {
   const h = new Date().getHours();
@@ -22,11 +23,9 @@ export function Home() {
 
   return (
     <Page>
-      <header className="pt-8 pb-6 text-center">
-        <p className="text-muted text-[13px] font-semibold tracking-wide uppercase">
-          {HOME.title}
-        </p>
-        <h1 className="text-2xl font-extrabold tracking-tight mt-1">
+      <header className="pt-6 pb-6 text-center">
+        <img src={iconSrc} alt="Pausa" className="w-12 h-12 mx-auto mb-3 rounded-2xl" />
+        <h1 className="text-2xl font-extrabold tracking-tight">
           {greeting()}, {profile.name} 👋
         </h1>
         <p className="text-muted text-[15px] mt-1">{HOME.subtitle}</p>
