@@ -63,9 +63,13 @@ docker compose up -d --build
 
 ### Обновление
 
+Если на сервере клон репозитория (https://github.com/xumezzan/pausa):
+
 ```bash
-git pull && docker compose up -d --build
+cd /srv/pausa && git pull && cd solo && docker compose up -d --build
 ```
+
+Либо без git — rsync локальной папки `solo/` на сервер и тот же `up -d --build`.
 
 ---
 

@@ -1,6 +1,9 @@
 # Pausa: продакшен-деплой одной командой.
 # 1) cp .env.deploy.example .env   и заполни значения
 # 2) docker compose up -d --build
+# Фиксированное имя проекта: тома (база, сертификаты) не зависят от папки запуска.
+name: pausa
+
 services:
   db:
     image: postgres:16-alpine
