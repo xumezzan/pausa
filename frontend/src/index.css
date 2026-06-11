@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/*
+  Палитра Pausa Couple — «тёплый wellness, не медицина»:
+  кремовый фон, белые карточки, мягкая терракота как акцент,
+  приглушённые статусные цвета.
+*/
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #faf6f0; /* основной фон */
+  --color-card: #ffffff; /* карточки */
+  --color-ink: #3d3733; /* основной текст */
+  --color-muted: #8c8478; /* вторичный текст */
+  --color-line: #ede7de; /* разделители */
+
+  --color-accent: #d9806c; /* мягкая терракота */
+  --color-accent-deep: #c66a55;
+  --color-accent-soft: #f7e6e0;
+
+  --color-status-green: #76a284;
+  --color-status-green-soft: #e8f1ea;
+  --color-status-yellow: #dfae5e;
+  --color-status-yellow-soft: #faf0dc;
+  --color-status-red: #d67b6e;
+  --color-status-red-soft: #f9e6e2;
+  --color-status-blue: #7c9ebf;
+  --color-status-blue-soft: #e7eef5;
+  --color-status-gray: #9d968c;
+  --color-status-gray-soft: #efece7;
+
+  --shadow-soft: 0 8px 30px rgba(61, 55, 51, 0.07);
+  --radius-card: 1.5rem;
+}
+
+html,
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* Запас под нижнюю навигацию и safe area iOS */
+.pb-nav {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}

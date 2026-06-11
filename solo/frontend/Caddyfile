@@ -1,0 +1,16 @@
+# Caddy сам получает и продлевает Let's Encrypt сертификат для $DOMAIN.
+{$DOMAIN} {
+	encode gzip
+
+	# /api/* → backend (префикс /api отрезается)
+	handle_path /api/* {
+		reverse_proxy api:8000
+	}
+
+	# Всё остальное — статика Mini App
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+}

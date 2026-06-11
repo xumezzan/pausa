@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/*
+  Палитра Pausa (solo) — «спокойный premium wellness»:
+  молочный фон, белые карточки, лавандовый акцент.
+  Тема «синяя» переключается через data-theme на <html>.
+*/
+@theme {
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #f8f6f1; /* молочный фон */
+  --color-card: #ffffff;
+  --color-ink: #3b3a40; /* основной текст */
+  --color-muted: #8b8794;
+  --color-line: #ebe8f0;
+
+  --color-accent: #8d82c4; /* спокойная лаванда */
+  --color-accent-deep: #776bb5;
+  --color-accent-soft: #edeaf7;
+
+  --color-success: #7ba98b; /* мягкий зелёный */
+  --color-success-soft: #e8f1ea;
+  --color-warn: #dfae5e; /* тёплый жёлтый */
+  --color-warn-soft: #faf0dc;
+  --color-impulse: #d67b6e; /* мягкий красный, без агрессии */
+  --color-impulse-soft: #f9e6e2;
+
+  --shadow-soft: 0 8px 30px rgba(59, 58, 64, 0.07);
+}
+
+/* Альтернативная тема: спокойный синий */
+[data-theme="blue"] {
+  --color-accent: #7c9ebf;
+  --color-accent-deep: #648bb1;
+  --color-accent-soft: #e7eef5;
+}
+
+html,
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* Запас под нижнюю навигацию и safe area iOS */
+.pb-nav {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}

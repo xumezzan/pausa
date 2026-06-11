@@ -1,0 +1,65 @@
+# Pausa: продакшен-деплой одной командой.
+# 1) cp .env.deploy.example .env   и заполни значения
+# 2) docker compose up -d --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pausa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: pausa
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pausa"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment: &backend_env
+      DATABASE_URL: postgresql+psycopg2://pausa:${POSTGRES_PASSWORD}@db:5432/pausa
+      BOT_TOKEN: ${BOT_TOKEN}
+      BOT_USERNAME: ${BOT_USERNAME}
+      JWT_SECRET: ${JWT_SECRET}
+      DEV_MODE: "false"
+      WEBAPP_URL: https://${DOMAIN}
+      CORS_ORIGINS: https://${DOMAIN}
+      REMINDER_HOUR: ${REMINDER_HOUR:-21}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  bot:
+    build: ./backend
+    restart: unless-stopped
+    command: python -m bot.main
+    environment: *backend_env
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: /api
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:
