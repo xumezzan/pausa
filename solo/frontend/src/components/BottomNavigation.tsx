@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import { motion } from "framer-motion";
 
 const TABS = [
   { to: "/", label: "Сегодня", icon: SunIcon },
@@ -8,27 +9,52 @@ const TABS = [
   { to: "/settings", label: "Настройки", icon: GearIcon },
 ];
 
-/** Нижняя навигация — 5 вкладок. */
+/** Нижняя навигация — плавающая панель со стеклом, 5 вкладок. */
 export function BottomNavigation() {
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 bg-card border-t border-line"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      className="fixed bottom-0 left-0 right-0 z-40 pointer-events-none px-5"
+      style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 12px)" }}
     >
-      <div className="flex max-w-md mx-auto">
+      <div
+        className="pointer-events-auto mx-auto max-w-[22rem] flex rounded-[1.75rem] px-1.5 py-1.5"
+        style={{
+          background: "rgba(255, 253, 251, 0.82)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          boxShadow: "var(--shadow-lift)",
+          border: "1px solid rgba(255,255,255,0.6)",
+        }}
+      >
         {TABS.map(({ to, label, icon: Icon }) => (
           <NavLink
             key={to}
             to={to}
             end={to === "/"}
-            className={({ isActive }) =>
-              `flex-1 flex flex-col items-center gap-1 py-3 text-[11px] font-semibold transition-colors ${
-                isActive ? "text-accent" : "text-muted"
-              }`
-            }
+            className="relative flex-1 flex flex-col items-center gap-1 py-2 text-[10.5px] font-semibold"
           >
-            <Icon />
-            {label}
+            {({ isActive }) => (
+              <>
+                {isActive && (
+                  <motion.span
+                    layoutId="navActive"
+                    className="absolute inset-0 rounded-[1.25rem]"
+                    style={{ background: "var(--color-accent-soft)" }}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+                <span
+                  className={`relative transition-colors duration-200 ${isActive ? "text-accent-deep" : "text-muted"}`}
+                >
+                  <Icon />
+                </span>
+                <span
+                  className={`relative transition-colors duration-200 ${isActive ? "text-accent-deep" : "text-muted"}`}
+                >
+                  {label}
+                </span>
+              </>
+            )}
           </NavLink>
         ))}
       </div>

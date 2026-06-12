@@ -146,7 +146,7 @@ export function SOSRun() {
         >
           {step === "intensity" && (
             <div className="flex-1 flex flex-col justify-center gap-6">
-              <h2 className="text-xl font-bold text-center">{SOS.intensityTitle}</h2>
+              <h2 className="font-display text-[22px] font-semibold text-center">{SOS.intensityTitle}</h2>
               <div className="grid grid-cols-5 gap-2.5">
                 {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
                   <button
@@ -185,7 +185,7 @@ export function SOSRun() {
 
           {step === "trigger" && (
             <div className="flex-1 flex flex-col justify-center gap-6">
-              <h2 className="text-xl font-bold text-center">{SOS.triggerTitle}</h2>
+              <h2 className="font-display text-[22px] font-semibold text-center">{SOS.triggerTitle}</h2>
               <div className="flex flex-wrap gap-2.5 justify-center">
                 {TRIGGERS.map((t) => {
                   const selected = triggers.includes(t);
@@ -226,7 +226,7 @@ export function SOSRun() {
 
           {step === "pick" && (
             <div className="flex-1 flex flex-col justify-center gap-5">
-              <h2 className="text-xl font-bold text-center">{SOS.distractionTitle}</h2>
+              <h2 className="font-display text-[22px] font-semibold text-center">{SOS.distractionTitle}</h2>
               <BigActionButton
                 label={SOS.random}
                 sub="Случайное отвлечение"
@@ -274,7 +274,7 @@ export function SOSRun() {
                 <div className="flex flex-col items-center gap-7 text-center">
                   <div className="text-5xl">{physicalTask.emoji}</div>
                   <div>
-                    <h2 className="text-2xl font-extrabold">{physicalTask.label}</h2>
+                    <h2 className="font-display text-[24px] font-semibold">{physicalTask.label}</h2>
                     <p className="text-muted text-[14px] mt-2 px-6">
                       Прямо сейчас. Тело переключает голову быстрее всего.
                     </p>
@@ -316,7 +316,7 @@ export function SOSRun() {
                 transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
               />
               <div>
-                <h2 className="text-xl font-bold">Действие сделано.</h2>
+                <h2 className="font-display text-[22px] font-semibold">Действие сделано.</h2>
                 <p className="text-muted text-[14px] mt-2 px-8 leading-relaxed">
                   Теперь дай волне минуту, чтобы спасть. Ничего не решай — просто будь здесь.
                 </p>
@@ -341,7 +341,7 @@ export function SOSRun() {
               >
                 🌿
               </motion.div>
-              <h2 className="text-2xl font-extrabold whitespace-pre-line">
+              <h2 className="font-display text-[26px] font-semibold whitespace-pre-line">
                 {completionTitle(gender)}
               </h2>
               <p className="text-muted text-[15px]">{COMPLETION.question}</p>
@@ -360,14 +360,23 @@ export function SOSRun() {
 
           {step === "after" && result && (
             <div className="flex-1 flex flex-col justify-center gap-7">
-              <div className="bg-card rounded-3xl p-6 shadow-soft text-center">
-                <div className="text-4xl mb-3">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                className="rounded-[1.75rem] p-7 text-center"
+                style={{
+                  background: "var(--color-accent-soft)",
+                  boxShadow: "var(--shadow-card)",
+                }}
+              >
+                <div className="text-5xl mb-3">
                   {result === "easier" ? "💪" : result === "bit" ? "🙂" : "🌊"}
                 </div>
-                <p className="text-[16px] leading-relaxed font-medium">
+                <p className="text-[17px] leading-relaxed font-medium text-ink">
                   {completionResponses(gender)[result]}
                 </p>
-              </div>
+              </motion.div>
               <p className="text-muted text-[13px] text-center -my-2">
                 Теперь решай спокойно — не на пике.
               </p>

@@ -35,18 +35,26 @@ export function Onboarding() {
             className="flex flex-col gap-8"
           >
             <div className="text-center">
-              <img src={logoSrc} alt="Pausa" className="w-44 mx-auto mb-2" />
-              <p className="text-muted text-[15px]">{HOME.subtitle}</p>
+              <motion.img
+                src={logoSrc}
+                alt="Pausa"
+                className="w-44 mx-auto mb-3"
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              />
+              <p className="text-ink-soft text-[15px]">{HOME.subtitle}</p>
             </div>
 
             <div className="flex flex-col gap-3">
               {ONBOARDING.points.map((p, i) => (
                 <motion.div
                   key={p.text}
-                  initial={{ opacity: 0, x: -10 }}
+                  initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.15 + i * 0.12 }}
-                  className="bg-card rounded-3xl px-5 py-4 shadow-soft flex items-center gap-4"
+                  transition={{ delay: 0.2 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  className="bg-card rounded-3xl px-5 py-4 flex items-center gap-4"
+                  style={{ boxShadow: "var(--shadow-soft)" }}
                 >
                   <span className="text-2xl">{p.emoji}</span>
                   <span className="text-[14px] leading-snug">{p.text}</span>
@@ -71,7 +79,9 @@ export function Onboarding() {
           >
             <div className="text-center">
               <div className="text-4xl mb-3">👋</div>
-              <h1 className="text-2xl font-extrabold">{ONBOARDING.profileTitle}</h1>
+              <h1 className="font-display text-[26px] font-semibold">
+                {ONBOARDING.profileTitle}
+              </h1>
             </div>
 
             <div>
@@ -97,21 +107,25 @@ export function Onboarding() {
                     { key: "f", emoji: "👩", label: "Женский" },
                   ] as const
                 ).map((opt) => (
-                  <button
+                  <motion.button
                     key={opt.key}
+                    whileTap={{ scale: 0.96 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22 }}
                     onClick={() => {
                       haptic("light");
                       setGender(opt.key);
                     }}
                     className={`flex-1 rounded-3xl py-5 text-center transition-colors ${
-                      gender === opt.key
-                        ? "bg-accent text-white"
-                        : "bg-card shadow-soft text-ink"
+                      gender === opt.key ? "bg-accent text-white" : "bg-card text-ink"
                     }`}
+                    style={{
+                      boxShadow:
+                        gender === opt.key ? "var(--shadow-accent)" : "var(--shadow-soft)",
+                    }}
                   >
                     <span className="text-3xl block mb-1">{opt.emoji}</span>
                     <span className="font-semibold text-[15px]">{opt.label}</span>
-                  </button>
+                  </motion.button>
                 ))}
               </div>
             </div>
